@@ -11,6 +11,7 @@ import logging
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit
 
 from flask import (
     Flask,
@@ -49,6 +50,22 @@ from home_stream.helpers import (
 )
 
 from . import __version__
+
+
+def safe_next_url(target: str | None) -> str:
+    """Return `target` if it is a local absolute path, else the index URL."""
+    if target:
+        parts = urlsplit(target)
+        # Browsers treat "\" like "/", so "/\evil.example" would be an off-site redirect
+        if (
+            target.startswith("/")
+            and not target.startswith("//")
+            and "\\" not in target
+            and not parts.scheme
+            and not parts.netloc
+        ):
+            return target
+    return url_for("index")
 
 
 def create_app(config_path: str, debug: bool = False) -> Flask:
@@ -142,7 +159,7 @@ def init_routes(app: Flask, limiter: Limiter) -> None:  # noqa: C901, PLR0915
                 session["auth_signature"] = compute_session_signature(
                     username, app.config["USERS"][username], app.config["STREAM_SECRET"]
                 )
-                return redirect(request.args.get("next") or url_for("index"))
+                return redirect(safe_next_url(request.args.get("next")))
 
             app.logger.warning(
                 "Login failed for user '%s' from IP %s", username, request.remote_addr
