@@ -6,6 +6,8 @@
 
 import os
 
+import pytest
+
 from tests.conftest import login_session
 
 
@@ -28,6 +30,29 @@ def test_login_logout_flow(client) -> None:
     # Logout
     response = client.get("/logout", follow_redirects=True)
     assert b"Login" in response.data
+
+
+@pytest.mark.parametrize(
+    ("next_param", "expected"),
+    [
+        ("https://evil.example/phish", "/"),
+        ("//evil.example/phish", "/"),
+        ("/\\evil.example", "/"),
+        ("/\t/evil.example", "/"),
+        ("evil.example", "/"),
+        ("", "/"),
+        ("/browse/Filme", "/browse/Filme"),
+    ],
+)
+def test_login_next_open_redirect(client, next_param: str, expected: str) -> None:
+    """The `next` parameter must only redirect to local paths."""
+    response = client.post(
+        "/login",
+        query_string={"next": next_param},
+        data={"username": "testuser", "password": "test"},
+    )
+    assert response.status_code == 302
+    assert response.headers["Location"] == expected
 
 
 def test_login_with_invalid_credentials(client) -> None:
