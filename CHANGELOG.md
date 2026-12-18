@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.3](https://github.com/mxmehl/home-stream/compare/v1.8.2...v1.8.3) (2026-12-18)
+
+
+### ⚙️ Chores
+
+* **deps:** update googleapis/release-please-action action to v5.0.3 ([#275](https://github.com/mxmehl/home-stream/issues/275)) ([d8b1b0d](https://github.com/mxmehl/home-stream/commit/d8b1b0d9d29f615c95ec897b056a14d87900e02f))
+
 ## [1.8.2](https://github.com/mxmehl/home-stream/compare/v1.8.1...v1.8.2) (2026-12-16)
 
 
