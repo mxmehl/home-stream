@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.3](https://github.com/mxmehl/home-stream/compare/v1.8.2...v1.8.3) (2026-12-22)
+
+
+### ⚙️ Chores
+
+* **deps:** update dependency uv_build to &gt;=0.14.0,&lt;0.15.0 ([#277](https://github.com/mxmehl/home-stream/issues/277)) ([d7a92c0](https://github.com/mxmehl/home-stream/commit/d7a92c0f6b33b157eddb9b447de69187809a4222))
+* **deps:** update github actions group ([#278](https://github.com/mxmehl/home-stream/issues/278)) ([6e02302](https://github.com/mxmehl/home-stream/commit/6e02302ca57afa5efcd87503cd9995fad2f84693))
+* **deps:** update googleapis/release-please-action action to v5.0.3 ([#275](https://github.com/mxmehl/home-stream/issues/275)) ([d8b1b0d](https://github.com/mxmehl/home-stream/commit/d8b1b0d9d29f615c95ec897b056a14d87900e02f))
+
 ## [1.8.2](https://github.com/mxmehl/home-stream/compare/v1.8.1...v1.8.2) (2026-12-16)
 
 
